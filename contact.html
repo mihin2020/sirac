@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#221e10",
+                        "surface-dark": "#221e10",
+                        "accent-dark": "#393528"
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="css/main.css"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Navigation (alignée sur index.html) -->
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<a class="flex items-center gap-2 bg-white rounded-lg px-2 py-1.5" href="index.html">
+<img src="assets/images/logo.png" alt="SIRAC" class="h-10 object-contain"/>
+</a>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium text-white/90 hover:text-primary transition-colors" href="index.html">Accueil</a>
+<a class="text-sm font-medium text-white/90 hover:text-primary transition-colors" href="a-propos.html">À propos</a>
+<a class="text-sm font-medium text-white/90 hover:text-primary transition-colors" href="produit.html">Produits / Services</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="contact.html">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="hidden sm:flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-background-dark hover:brightness-110 transition-all" href="produit.html">Boutique</a>
+<button type="button" class="p-2 rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all md:hidden" data-mobile-nav-toggle aria-label="Ouvrir le menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<div class="nav-overlay" data-mobile-nav-overlay aria-hidden="true"></div>
+<nav id="nav-mobile" class="nav-mobile" data-mobile-nav aria-label="Menu principal">
+<a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="index.html">Accueil</a>
+<a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="a-propos.html">À propos</a>
+<a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="produit.html">Produits / Services</a>
+<a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="contact.html">Contact</a>
+<a class="py-3 text-primary font-bold" href="produit.html">Boutique</a>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-16">
+<!-- Hero Section -->
+<div class="mb-16">
+<h1 class="text-5xl md:text-6xl font-black mb-6 tracking-tight">Contactez-nous</h1>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<!-- Contact Form Section -->
+<div class="bg-slate-50 dark:bg-background-dark/50 p-8 md:p-12 rounded-3xl border border-primary/10">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-wider text-slate-500">Nom complet</label>
+<input class="w-full bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-slate-100 placeholder:text-slate-400" placeholder="Jean Dupont" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-wider text-slate-500">Email</label>
+<input class="w-full bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-slate-100 placeholder:text-slate-400" placeholder="jean@entreprise.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-wider text-slate-500">Message</label>
+<textarea class="w-full bg-white dark:bg-background-dark border border-slate-200 dark:border-primary/20 rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-slate-100 placeholder:text-slate-400" placeholder="Détaillez votre projet ou votre demande ici..." rows="5"></textarea>
+</div>
+<button class="w-full bg-primary text-background-dark font-black py-5 rounded-xl text-lg hover:shadow-lg hover:shadow-primary/20 transition-all flex justify-center items-center gap-2" type="submit">
+<span>Envoyer le message</span>
+<span class="material-symbols-outlined">send</span>
+</button>
+</form>
+</div>
+<!-- Contact Details & Map Section -->
+<div class="flex flex-col gap-10">
+<!-- Info Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="p-6 rounded-2xl bg-primary/5 border border-primary/20 flex flex-col gap-4">
+<div class="bg-primary w-12 h-12 rounded-xl flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h3 class="font-bold text-lg mb-1">Siège Social</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                Secteur 52, quartier Patte d’oie,<br/>
+                                Ouagadougou, Burkina Faso
+                            </p>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-primary/5 border border-primary/20 flex flex-col gap-4">
+<div class="bg-primary w-12 h-12 rounded-xl flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<h3 class="font-bold text-lg mb-1">Téléphone</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">
+                                +226 66 69 20 97
+                            </p>
+<p class="text-slate-400 text-xs mt-1 italic">Lun-Ven, 08:00 - 18:00</p>
+</div>
+</div>
+</div>
+<!-- Dark Map Placeholder -->
+<div class="relative w-full h-80 rounded-3xl overflow-hidden border border-primary/20 grayscale dark:invert-[0.1] contrast-125">
+<div class="absolute inset-0 bg-gradient-to-tr from-background-dark/80 via-transparent to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="Dark stylized map of Ouagadougou center" data-location="Ouagadougou" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn2_yMNOPd_eUxomDvy5wZHsks2d86FGYS3mBku-2Z16WxolVVMTHS82qz7Ko3OlHTI5BP9LuJhn468JmGXn27ux56NRmJ-QW6Z-4Hf00q88j830PchTLB3eEEM0p41u1u6uRmUT0U1xgYGHVy8_oknVBTR3pVO6QHfkf2Muu4GQmamtEVF4oSwDqjq33ruXQWmhEjLzw8_F3r86MqYu3hnPPBo5SrlCinTiJEMtft_Asu8sXJrL61DCfjfZE7SZ-nZo3Rc0kxI9Oj"/>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+<div class="relative">
+<div class="absolute -inset-4 bg-primary/30 rounded-full animate-ping"></div>
+<div class="relative bg-primary text-background-dark p-2 rounded-full shadow-2xl">
+<span class="material-symbols-outlined text-[32px]">apartment</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Social Media & Sharing -->
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-sm uppercase tracking-widest text-slate-500">Suivez-nous</h4>
+<div class="flex gap-4">
+<a class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all duration-300" href="#">
+<svg class="size-5" fill="currentColor" viewbox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (commun à toutes les pages) -->
+<footer class="bg-background-dark border-t border-primary/20 py-16 px-6 md:px-20 mt-20">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-12">
+<div class="max-w-xs">
+<div class="bg-white rounded-lg p-2 inline-block mb-6"><img src="assets/images/logo.png" alt="SIRAC" class="h-12 object-contain"/></div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">Le café made in Burkina à base de graines de baobab. Une vision, un Burkina Faso qui transforme ses richesses en opportunités durables.</p>
+<div class="flex gap-4">
+<a class="size-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-background-dark transition-all" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+<a class="size-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-background-dark transition-all" href="#"><span class="material-symbols-outlined text-sm">alternate_email</span></a>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
+<div>
+<h6 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Navigation</h6>
+<ul class="space-y-4">
+<li><a class="text-slate-400 hover:text-primary text-sm transition-colors" href="index.html">Accueil</a></li>
+<li><a class="text-slate-400 hover:text-primary text-sm transition-colors" href="a-propos.html">À propos</a></li>
+<li><a class="text-slate-400 hover:text-primary text-sm transition-colors" href="produit.html">Produits</a></li>
+<li><a class="text-slate-400 hover:text-primary text-sm transition-colors" href="index.html#temoignages">Témoignages</a></li>
+<li><a class="text-slate-400 hover:text-primary text-sm transition-colors" href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div>
+<h6 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact</h6>
+<ul class="space-y-4">
+<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-lg">location_on</span><span class="text-slate-400 text-sm">Secteur 52, quartier Patte d'oie, Ouagadougou, Burkina Faso</span></li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">phone</span><span class="text-slate-400 text-sm">+226 66 69 20 97</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="footer-bar max-w-6xl mx-auto mt-16 pt-8 border-t border-primary/10 flex justify-between items-center text-slate-500 text-xs uppercase tracking-widest"><p>© 2024 SIRAC. Tous droits réservés.</p></div>
+</footer>
+<script src="js/main.js" defer></script>
+</body></html>

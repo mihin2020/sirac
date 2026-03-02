@@ -1,0 +1,188 @@
+/* Base */
+body {
+    font-family: "Work Sans", sans-serif;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Carousel sans barre de défilement visible */
+.carousel-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.carousel-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Animations au scroll */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+.animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+.animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+
+/* Hero — Accueil */
+.hero-content {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFadeIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
+}
+
+@keyframes heroFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero — À propos */
+.hero-about {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: heroAboutIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s forwards;
+}
+
+@keyframes heroAboutIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero — Produit */
+.hero-produit .relative.z-10 {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: heroProduitIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
+}
+
+@keyframes heroProduitIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* À propos — dégradé or */
+.gold-gradient {
+    background: linear-gradient(135deg, #f4c025 0%, #b88a00 100%);
+}
+
+/* ========== Responsive ========== */
+html {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Images responsives : logos header/footer */
+header img,
+footer img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Zone de sécurité (encoches, barre d’état) */
+@supports (padding: env(safe-area-inset-top)) {
+    body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+}
+
+/* Menu mobile (ouvert / fermé) — s’affiche sous le header */
+.nav-mobile {
+    display: none;
+    position: fixed;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: rgba(34, 30, 16, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem 1.5rem 2rem;
+    padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+    max-height: 100vh;
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-mobile.is-open {
+    display: flex;
+}
+
+@media (min-width: 768px) {
+    .nav-mobile {
+        display: none !important;
+    }
+}
+
+/* Overlay sous le menu mobile */
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.nav-overlay.is-open {
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .nav-overlay {
+        display: none !important;
+    }
+}
+
+/* Cibles tactiles minimales sur mobile */
+@media (max-width: 767px) {
+    a[href],
+    button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Exceptions : liens inline dans du texte */
+    p a,
+    .text-sm a {
+        min-height: auto;
+        min-width: auto;
+    }
+}
+
+/* Sections : espacement réduit sur très petits écrans */
+@media (max-width: 480px) {
+    .hero-content h1,
+    .hero-about h1 {
+        font-size: 1.75rem;
+        line-height: 1.2;
+    }
+}
+
+/* Hero : hauteur minimale sur mobile (barre d’adresse navigateur) */
+@media (max-width: 767px) {
+    section.relative.h-\[85vh\],
+    section.relative.h-\[60vh\] {
+        min-height: 50vh;
+    }
+}
+
+/* Bandeau copyright footer : centré et lisible sur petit écran */
+@media (max-width: 640px) {
+    .footer-bar {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+}

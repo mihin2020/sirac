@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#221e10",
+                        "surface-dark": "#221e10",
+                        "accent-dark": "#393528"
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="css/main.css"/>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary/30">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Navigation (alignée sur index.html) -->
+            <header
+                class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4">
+                <div class="max-w-7xl mx-auto flex items-center justify-between">
+                    <a class="flex items-center gap-2 bg-white rounded-lg px-2 py-1.5" href="index.html">
+                        <img src="assets/images/logo.png" alt="SIRAC" class="h-10 object-contain" />
+                    </a>
+                    <nav class="hidden md:flex items-center gap-10">
+                        <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                            href="index.html">Accueil</a>
+                        <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                            href="a-propos.html">À propos</a>
+                        <a class="text-primary text-sm font-bold border-b-2 border-primary pb-1"
+                            href="produit.html">Produits / Services</a>
+                        <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                            href="contact.html">Contact</a>
+                    </nav>
+                    <div class="flex items-center gap-4">
+                        <a class="hidden sm:flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-background-dark hover:brightness-110 transition-all"
+                            href="produit.html">Boutique</a>
+                        <button type="button"
+                            class="p-2 rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all md:hidden"
+                            data-mobile-nav-toggle aria-label="Ouvrir le menu">
+                            <span class="material-symbols-outlined">menu</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <div class="nav-overlay" data-mobile-nav-overlay aria-hidden="true"></div>
+            <nav id="nav-mobile" class="nav-mobile" data-mobile-nav aria-label="Menu principal">
+                <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="index.html">Accueil</a>
+                <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="a-propos.html">À propos</a>
+                <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="produit.html">Produits / Services</a>
+                <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="contact.html">Contact</a>
+                <a class="py-3 text-primary font-bold" href="produit.html">Boutique</a>
+            </nav>
+            <main class="flex-1 max-w-[1200px] mx-auto w-full px-4 md:px-8 py-8">
+                <!-- Hero Section -->
+                <section
+                    class="mb-12 relative overflow-hidden rounded-xl h-[300px] md:h-[400px] flex items-center hero-produit">
+                    <div class="absolute inset-0 bg-cover bg-center"
+                        data-alt="Graines de baobab, fruit pain de singe ouvert — matière première du café SIRAC"
+                        style='background-image: linear-gradient(90deg, rgba(24, 22, 17, 0.88) 0%, rgba(24, 22, 17, 0.5) 50%, rgba(24, 22, 17, 0) 100%), url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Baobab_seeds.jpg/1280px-Baobab_seeds.jpg");'>
+                    </div>
+                    <div class="relative z-10 px-8 md:px-16 max-w-2xl">
+                        <span
+                            class="inline-block px-3 py-1 bg-primary/20 text-primary rounded-full text-xs font-bold tracking-widest uppercase mb-4">L'Art
+                            du Succédané</span>
+                        <h1 class="text-4xl md:text-5xl font-bold text-slate-100 leading-tight mb-4">La Gamme Café de
+                            Baobab</h1>
+                        <p class="text-slate-300 text-lg mb-8 max-w-md">Découvrez une alternative d'exception, riche en
+                            nutriments et naturellement sans caféine. Une expérience gustative boisée et acidulée.</p>
+                    </div>
+                </section>
+                <!-- Navigation Categories (une seule gamme pour l'instant) -->
+                <nav class="mb-12">
+                    <div class="flex border-b border-accent-dark overflow-x-auto no-scrollbar gap-8">
+                        <a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-4 min-w-max"
+                            href="#">
+                            <p class="text-sm font-bold tracking-wide uppercase">Gamme Classique</p>
+                        </a>
+                    </div>
+                </nav>
+                <!-- Section 1: Classic Range -->
+                <section class="mb-16 animate-on-scroll">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100">L'Alternative d'Exception</h2>
+                            <p class="text-slate-400 text-sm">Sélectionnée et torréfiée avec soin</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button
+                                class="size-10 rounded-full border border-accent-dark flex items-center justify-center text-slate-400 hover:bg-surface-dark transition-colors">
+                                <span class="material-symbols-outlined">grid_view</span>
+                            </button>
+                            <button
+                                class="size-10 rounded-full border border-accent-dark flex items-center justify-center text-slate-400 hover:bg-surface-dark transition-colors">
+                                <span class="material-symbols-outlined">filter_list</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <!-- Product 1 - Sans caféine -->
+                        <div
+                            class="group flex flex-col bg-surface-dark rounded-xl overflow-hidden border border-accent-dark/50 hover:border-primary/50 transition-all duration-300">
+                            <div class="relative aspect-[4/5] overflow-hidden">
+                                <img src="assets/images/cafe-moulu-250g.png" alt="SIRAC Café Moulu 250g - Sans caféine"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                <div
+                                    class="absolute top-4 right-4 px-3 py-1 bg-primary text-background-dark text-[10px] font-bold rounded-full uppercase">
+                                    Sans caféine</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="mb-2">
+                                    <h3 class="text-lg font-bold text-slate-100">Café de Baobab - Moulu 250g</h3>
+                                    <p class="text-slate-400 text-sm">Arômes boisés, accessible à toute la famille</p>
+                                </div>
+                                <div class="mt-auto pt-6 flex items-center justify-between">
+                                    <p class="text-primary font-bold text-xl">3 000 FCFA</p>
+                                    <button
+                                        class="bg-primary hover:bg-primary/90 text-background-dark p-2 rounded-lg flex items-center gap-2 font-bold text-xs transition-colors"><span
+                                            class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                        PANIER</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 2 - Caféiné -->
+                        <div
+                            class="group flex flex-col bg-surface-dark rounded-xl overflow-hidden border border-accent-dark/50 hover:border-primary/50 transition-all duration-300">
+                            <div class="relative aspect-[4/5] overflow-hidden">
+                                <img src="assets/images/cafe-moulu-250g.png" alt="SIRAC Café Moulu - Caféiné"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                <div
+                                    class="absolute top-4 right-4 px-3 py-1 bg-white/10 backdrop-blur-md text-white text-[10px] font-bold rounded-full uppercase">
+                                    Caféiné</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="mb-2">
+                                    <h3 class="text-lg font-bold text-slate-100">Format Familial - 500g</h3>
+                                    <p class="text-slate-400 text-sm">Sachet refermable, fraîcheur préservée</p>
+                                </div>
+                                <div class="mt-auto pt-6 flex items-center justify-between">
+                                    <p class="text-primary font-bold text-xl">5 000 FCFA</p>
+                                    <button
+                                        class="bg-primary hover:bg-primary/90 text-background-dark p-2 rounded-lg flex items-center gap-2 font-bold text-xs transition-colors"><span
+                                            class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                        PANIER</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section 3: Services -->
+                <section class="mb-12 animate-on-scroll">
+                    <div class="bg-primary/5 rounded-2xl p-8 md:p-12 border border-primary/20">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h2 class="text-3xl font-bold text-slate-100 mb-6">Vivez l'expérience SIRAC</h2>
+                                <div class="space-y-6">
+                                    <div class="flex gap-4">
+                                        <div
+                                            class="size-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                                            <span class="material-symbols-outlined text-primary">restaurant_menu</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-slate-100 font-bold">Ateliers Dégustation</h4>
+                                            <p class="text-slate-400 text-sm">Découvrez le café de baobab SIRAC lors de
+                                                nos séances de dégustation : préparation, arômes et vertus du succédané
+                                                100&nbsp;% burkinabè.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div
+                                            class="size-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                                            <span class="material-symbols-outlined text-primary">local_shipping</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-slate-100 font-bold">Livraison</h4>
+                                            <p class="text-slate-400 text-sm">Livraison de votre café de baobab SIRAC au
+                                                Burkina Faso et à l'international, dans un conditionnement soigné et
+                                                respectueux de l'environnement.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div
+                                            class="size-12 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                                            <span
+                                                class="material-symbols-outlined text-primary">workspace_premium</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-slate-100 font-bold">Partenariats &amp; Événements</h4>
+                                            <p class="text-slate-400 text-sm">SIRAC s'associe à vos événements, bureaux
+                                                ou projets pour faire découvrir l'alternative café à base de graines de
+                                                baobab.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://web.facebook.com/share/v/1DQbx6eaf9/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="relative aspect-video overflow-hidden rounded-xl border border-primary/30 bg-background-dark flex items-center justify-center group">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-50 transition-opacity"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBTrw6za-x-r2wjEvxxephvp4UkWy2gfWqsXJ0aVHm3sr-mctRSpEYaBQTGntwaVxw9f6WVVJC_15YKUfOOAnuOhZCqrq-5cfUN9bMpJPn00Fqw0W44VQ0rcLhTrbAQXD2UgI7-58_F121JgbHiyMUldz1TVLEAtI06pSOsk1mKdyPyDn5VeGe8yPqLs-CJWo_73OYpcyS9g6Mbg0f1jN61woCer-wBNTzd0dT494XSDgmiGQorI1zlSoQb3A5T3llO5HZS4NMNxx8S');">
+                                </div>
+                                <div class="absolute inset-0 bg-background-dark/50 flex items-center justify-center">
+                                    <span
+                                        class="material-symbols-outlined text-6xl md:text-8xl text-primary drop-shadow-lg group-hover:scale-110 transition-transform">play_circle</span>
+                                </div>
+                                <span
+                                    class="absolute bottom-4 left-4 right-4 text-center text-white font-bold text-sm md:text-base drop-shadow-md">Voir
+                                    la vidéo SIRAC</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <!-- Footer (commun à toutes les pages) -->
+            <footer class="bg-background-dark border-t border-primary/20 py-16 px-6 md:px-20">
+                <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-12">
+                    <div class="max-w-xs">
+                        <div class="bg-white rounded-lg p-2 inline-block mb-6"><img src="assets/images/logo.png" alt="SIRAC"
+                                class="h-12 object-contain" /></div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Le café made in Burkina à base de graines
+                            de baobab. Une vision, un Burkina Faso qui transforme ses richesses en opportunités
+                            durables.</p>
+                        <div class="flex gap-4">
+                            <a class="size-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-background-dark transition-all"
+                                href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+                            <a class="size-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-background-dark transition-all"
+                                href="#"><span class="material-symbols-outlined text-sm">alternate_email</span></a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
+                        <div>
+                            <h6 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Navigation</h6>
+                            <ul class="space-y-4">
+                                <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                        href="index.html">Accueil</a></li>
+                                <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                        href="a-propos.html">À propos</a></li>
+                                <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                        href="produit.html">Produits</a></li>
+                                <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                        href="index.html#temoignages">Témoignages</a></li>
+                                <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                        href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact</h6>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3"><span
+                                        class="material-symbols-outlined text-primary text-lg">location_on</span><span
+                                        class="text-slate-400 text-sm">Secteur 52, quartier Patte d'oie, Ouagadougou,
+                                        Burkina Faso</span></li>
+                                <li class="flex items-center gap-3"><span
+                                        class="material-symbols-outlined text-primary text-lg">phone</span><span
+                                        class="text-slate-400 text-sm">+226 66 69 20 97</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="footer-bar max-w-6xl mx-auto mt-16 pt-8 border-t border-primary/10 flex justify-between items-center text-slate-500 text-xs uppercase tracking-widest">
+                    <p>© 2024 SIRAC. Tous droits réservés.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>

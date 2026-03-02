@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#221e10",
+                        "surface-dark": "#221e10",
+                        "accent-dark": "#393528"
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="css/main.css"/>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+    <div class="relative flex h-auto min-screen w-full flex-col overflow-x-hidden">
+        <!-- Navigation (alignée sur index.html) -->
+        <header
+            class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <a class="flex items-center gap-2 bg-white rounded-lg px-2 py-1.5" href="index.html">
+                    <img src="assets/images/logo.png" alt="SIRAC" class="h-10 object-contain" />
+                </a>
+                <nav class="hidden md:flex items-center gap-10">
+                    <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                        href="index.html">Accueil</a>
+                    <a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="a-propos.html">À
+                        propos</a>
+                    <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                        href="produit.html">Produits / Services</a>
+                    <a class="text-sm font-medium text-white/90 hover:text-primary transition-colors"
+                        href="contact.html">Contact</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a class="hidden sm:flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-background-dark hover:brightness-110 transition-all"
+                        href="produit.html">Boutique</a>
+                    <button type="button"
+                        class="p-2 rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all md:hidden"
+                        data-mobile-nav-toggle aria-label="Ouvrir le menu">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <div class="nav-overlay" data-mobile-nav-overlay aria-hidden="true"></div>
+        <nav id="nav-mobile" class="nav-mobile" data-mobile-nav aria-label="Menu principal">
+            <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="index.html">Accueil</a>
+            <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="a-propos.html">À propos</a>
+            <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="produit.html">Produits / Services</a>
+            <a class="py-3 text-white/90 hover:text-primary font-medium transition-colors" href="contact.html">Contact</a>
+            <a class="py-3 text-primary font-bold" href="produit.html">Boutique</a>
+        </nav>
+        <!-- Hero Section -->
+        <main class="flex-1">
+            <section
+                class="relative h-[60vh] flex flex-col justify-center items-center text-center px-4 overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center z-0 scale-105"
+                    data-alt="Modern architecture in Burkina Faso at sunset"
+                    style='background-image: linear-gradient(to bottom, rgba(34, 30, 16, 0.8), rgba(34, 30, 16, 0.95)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDmWeaZ3HY-3I9uzwjSCZkCjW4jkLCcvs8Vg7cljJkbVV9VVMpq_oXqXt02Mf9GDbA5whehQrkJQmQbOxIxRjLKJallVpNaHawo9aS3eS2VWcC9bkdlTIzy7M4TfgXEEzCec0Wpo7a2zD1VZDkesJZw7OqZMjKDsH53JwHxesSnwbfpdKPjetCZ4bGMyqdyF2o2spI2xw72UW0EJPylL5tpEMivEfKqtV8gRdrNJRI9wV3YN1F6l1dMiLIR7PFdnuADEMi22N-7RTy4");'>
+                </div>
+                <div class="relative z-10 max-w-4xl mx-auto hero-about">
+                    <span class="text-primary font-bold tracking-[0.2em] uppercase text-sm mb-4 block">Notre
+                        Histoire</span>
+                    <h1 class="text-slate-100 text-4xl md:text-6xl font-bold leading-tight mb-6">SIRAC : le café made in
+                        Burkina à base de graines de baobab</h1>
+                    <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                        Le nom SIRAC vient de «&nbsp;Sira&nbsp;» (baobab en dioula) et du «&nbsp;C&nbsp;» de café.
+                        Officiellement lancé en octobre 2024, SIRAC propose un succédané de café 100&nbsp;% burkinabè,
+                        écologique et de qualité.
+                    </p>
+                </div>
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                    <span class="material-symbols-outlined text-primary text-3xl">expand_more</span>
+                </div>
+            </section>
+            <!-- Origines & Baobab -->
+            <section class="py-24 px-6 md:px-20 bg-background-light dark:bg-background-dark animate-on-scroll">
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div class="order-2 md:order-1">
+                        <h2 class="text-primary text-3xl font-bold mb-6">L'Héritage du Baobab</h2>
+                        <div class="space-y-4 text-slate-700 dark:text-slate-300 text-lg leading-relaxed">
+                            <p>Dans un contexte où la valorisation des produits locaux devient un enjeu majeur pour
+                                l'économie nationale, la marque burkinabè <strong>SIRAC</strong> s'impose comme une
+                                innovation audacieuse : un succédané de café conçu à partir de <strong>graines de
+                                    baobab</strong>, une ressource locale aux multiples vertus.</p>
+                            <p>Si la pulpe du baobab est couramment utilisée, la graine est souvent considérée comme un
+                                déchet. SIRAC change la donne en revalorisant cette matière première : «&nbsp;Nous
+                                récupérons un produit considéré comme un déchet et nous permettons aux femmes qui le
+                                produisent de générer des revenus&nbsp;», souligne le fondateur. Une démarche qui allie
+                                innovation, économie circulaire et impact social.</p>
+                            <p>La graine de baobab possède d'importantes valeurs nutritionnelles et thérapeutiques.
+                                Riche en fer, en fibres, en antioxydants et en calcium, elle s'inscrit pleinement dans
+                                la catégorie des superaliments. SIRAC se veut ainsi un produit bien-être et santé.</p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 relative">
+                        <div
+                            class="aspect-square rounded-xl overflow-hidden border-2 border-primary/30 shadow-2xl shadow-primary/10">
+                            <img alt="Baobab, arbre de vie" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPoD6q7yMmSPO30jgKsFzFBCP9wC30biI2QqaEicJ_Zv9OvY8ti8HVpUd4ei5jIHHMV0vezxwKQ6aTjHjFVK462R5zIX6eLSHImM4jwsD-zxsMH6J0PFwHu6AnJIDbUoKEPI7nBXKkpoY1c3pRSyzPWpvcigJlBtrQ4NhDdVaCzvyyqYuiW1ETj76bT-TZnj6X_FOHExuyukMXtLXFH17vqJuw5r5cULgNFwP8_beZLXrzR3KZGmCN7c0ioV26GaYTzSqBYFJfn6y4" />
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-primary p-8 rounded-lg shadow-xl hidden md:block">
+                            <span class="text-background-dark text-4xl font-bold block">2024</span>
+                            <span class="text-background-dark/80 text-sm font-medium uppercase tracking-wider">Lancement
+                                officiel</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Visionary Quote Section -->
+            <section class="py-20 bg-primary/5 border-y border-primary/10 animate-on-scroll">
+                <div class="max-w-4xl mx-auto px-6 text-center">
+                    <span class="material-symbols-outlined text-primary text-5xl mb-6">format_quote</span>
+                    <blockquote
+                        class="text-2xl md:text-3xl font-medium italic text-slate-800 dark:text-slate-100 mb-8 leading-snug">
+                        «&nbsp;Le café, ce n'est pas uniquement ce qui vient de la graine de café. Il existe des
+                        alternatives, et SIRAC qui est un succédané de café, en fait partie.&nbsp;»
+                    </blockquote>
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="size-16 rounded-full bg-primary/20 border border-primary mb-4 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-3xl">person</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary">M. Sessiwèdé QUENUM</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm uppercase tracking-widest">Fondateur de
+                            SIRAC</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Mission & Values -->
+            <section class="py-24 px-6 md:px-20 animate-on-scroll">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-slate-900 dark:text-slate-100 text-4xl font-bold mb-4">Notre Engagement</h2>
+                        <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">Innovation, impact local et
+                            qualité. La marque propose deux variantes : un café sans caféine accessible à toute la
+                            famille, et une version caféinée pour les amateurs de sensations plus intenses. Tests depuis
+                            avril 2019 pour adapter la torréfaction aux goûts locaux. Prix : à partir de 3 000 FCFA
+                            (sans caféine) et 5 000 FCFA (caféiné).</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div
+                            class="bg-primary/5 border border-primary/20 p-8 rounded-xl hover:bg-primary/10 transition-all group">
+                            <div
+                                class="size-12 rounded-lg bg-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-background-dark font-bold">handshake</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4 text-slate-900 dark:text-slate-100">Impact Local</h4>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Nous récupérons un produit
+                                considéré comme un déchet et permettons aux femmes qui le produisent de générer des
+                                revenus. Matériaux locaux et main-d'œuvre burkinabè.</p>
+                        </div>
+                        <div
+                            class="bg-primary/5 border border-primary/20 p-8 rounded-xl hover:bg-primary/10 transition-all group">
+                            <div
+                                class="size-12 rounded-lg bg-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-background-dark font-bold">eco</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4 text-slate-900 dark:text-slate-100">Zéro déchet</h4>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Solution zéro déchet
+                                concrétisée à travers SIRAC : revalorisation des graines de baobab, économie circulaire
+                                et démarche environnementale.</p>
+                        </div>
+                        <div
+                            class="bg-primary/5 border border-primary/20 p-8 rounded-xl hover:bg-primary/10 transition-all group">
+                            <div
+                                class="size-12 rounded-lg bg-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <span
+                                    class="material-symbols-outlined text-background-dark font-bold">volunteer_activism</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4 text-slate-900 dark:text-slate-100">Partenariats</h4>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">La marque se dit ouverte à
+                                tout type de partenariat et appelle les décideurs à privilégier les produits locaux pour
+                                dynamiser l'économie nationale.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Section Fondateur -->
+            <section class="py-24 px-6 md:px-20 bg-primary/5 animate-on-scroll">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 md:order-1">
+                            <h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-6">À propos du fondateur
+                            </h2>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">Ingénieur en génie civil,
+                                titulaire d'un master en eau et environnement, M. Sessiwèdé QUENUM est arrivé à la
+                                production de ce café par passion et par nécessité. Confronté à des problèmes de santé
+                                liés à la caféine, il a entrepris des recherches pour trouver une alternative plus
+                                saine. Son parcours d'environnementaliste l'a naturellement orienté vers une solution
+                                zéro déchet, aujourd'hui concrétisée à travers SIRAC.</p>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">À travers SIRAC, c'est
+                                bien plus qu'une boisson qui est proposée : c'est une vision, celle d'un Burkina Faso
+                                qui transforme ses richesses en opportunités durables. Le public est invité à découvrir
+                                ce produit 100&nbsp;% burkinabè, écologique et de grande qualité.</p>
+                            <a class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-background-dark font-bold rounded-lg hover:brightness-110 transition-all"
+                                href="contact.html">Nous contacter</a>
+                        </div>
+                        <div class="order-1 md:order-2 flex justify-center md:justify-end">
+                            <img src="assets/images/fondateur.png" alt="M. Sessiwèdé QUENUM, fondateur de SIRAC" class="aspect-[3/4] w-full max-w-sm rounded-2xl object-cover border-2 border-primary/20 shadow-xl"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer (commun à toutes les pages) -->
+        <footer class="bg-background-dark border-t border-primary/20 py-16 px-6 md:px-20">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-12">
+                <div class="max-w-xs">
+                    <div class="bg-white rounded-lg p-2 inline-block mb-6">
+                        <img src="assets/images/logo.png" alt="SIRAC" class="h-12 object-contain" />
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Le café made in Burkina à base de graines de baobab. Une vision, un Burkina Faso qui transforme
+                        ses richesses en opportunités durables.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="size-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-background-dark transition-all"
+                            href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+                        <a class="size-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-background-dark transition-all"
+                            href="#"><span class="material-symbols-outlined text-sm">alternate_email</span></a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
+                    <div>
+                        <h6 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Navigation</h6>
+                        <ul class="space-y-4">
+                            <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                    href="index.html">Accueil</a></li>
+                            <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                    href="a-propos.html">À propos</a></li>
+                            <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                    href="produit.html">Produits</a></li>
+                            <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                    href="index.html#temoignages">Témoignages</a></li>
+                            <li><a class="text-slate-400 hover:text-primary text-sm transition-colors"
+                                    href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact</h6>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-lg">location_on</span>
+                                <span class="text-slate-400 text-sm">Secteur 52, quartier Patte d'oie, Ouagadougou,
+                                    Burkina Faso</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary text-lg">phone</span>
+                                <span class="text-slate-400 text-sm">+226 66 69 20 97</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="footer-bar max-w-6xl mx-auto mt-16 pt-8 border-t border-primary/10 flex justify-between items-center text-slate-500 text-xs uppercase tracking-widest">
+                <p>© 2024 SIRAC. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
